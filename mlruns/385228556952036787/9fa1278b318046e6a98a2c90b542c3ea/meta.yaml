@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/VIDHI/Desktop/MLOPS/mlruns/385228556952036787/9fa1278b318046e6a98a2c90b542c3ea/artifacts
+end_time: 1761893776767
+entry_point_name: ''
+experiment_id: '385228556952036787'
+lifecycle_stage: active
+run_id: 9fa1278b318046e6a98a2c90b542c3ea
+run_name: LogisticRegression_TFIDF
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1761893739079
+status: 3
+tags: []
+user_id: VIDHI

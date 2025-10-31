@@ -1,0 +1,22 @@
+artifact_path: file:///C:/Users/VIDHI/Desktop/MLOPS/mlruns/385228556952036787/models/m-cce0d7239f6c498187dc066a02241a9f/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.10
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.7.2
+mlflow_version: 3.5.1
+model_id: m-cce0d7239f6c498187dc066a02241a9f
+model_size_bytes: 223650
+model_uuid: m-cce0d7239f6c498187dc066a02241a9f
+prompts: null
+run_id: 9fa1278b318046e6a98a2c90b542c3ea
+utc_time_created: '2025-10-31 06:55:57.997187'

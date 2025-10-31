@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/VIDHI/Desktop/MLOPS/mlruns/385228556952036787/models/m-cce0d7239f6c498187dc066a02241a9f/artifacts
+creation_timestamp: 1761893757897
+experiment_id: '385228556952036787'
+last_updated_timestamp: 1761893776546
+model_id: m-cce0d7239f6c498187dc066a02241a9f
+model_type: null
+name: model
+source_run_id: 9fa1278b318046e6a98a2c90b542c3ea
+status: 2
+status_message: null

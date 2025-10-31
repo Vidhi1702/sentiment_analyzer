@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            margin: 0; /* Remove default body margin */
+            height: 100vh; /* Ensure body takes full viewport height for gradient */
+            display: flex; /* Use flexbox for vertical centering */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            
+            /* Gradient Background */
+            background: linear-gradient(135deg, #60bff3, #01181e); /* A nice blue gradient */
+            /* You can try others like:
+            background: linear-gradient(135deg, #fbc2eb, #a6c1ee);  Pink-Blue
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);  Light Pink
+            background: linear-gradient(135deg, #c3aed6, #7d5b8c);  Purple
+            */
+            color: #333; /* Default text color */
+        }
+        .container { 
+            max-width: 600px; 
+            width: 90%; /* Make it slightly responsive */
+            padding: 30px; /* Slightly more padding */
+            background-color: rgba(255, 255, 255, 0.95); /* Semi-transparent white for contrast */
+            border-radius: 12px; /* More rounded corners */
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2); /* Stronger shadow */
+            text-align: center; /* Center content */
+        }
+        h1 { 
+            color: #0c0f50; /* Match gradient color */
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.1em;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+        textarea { 
+            width: calc(100% - 20px); /* Adjust for padding */
+            padding: 10px; 
+            font-size: 16px; 
+            border: 1px solid #ccc; 
+            border-radius: 6px; /* Slightly more rounded */
+            resize: vertical; /* Allow vertical resizing */
+            box-sizing: border-box; /* Include padding/border in width */
+            margin-bottom: 15px;
+        }
+        button { 
+            background-color: #2193b0; /* Match gradient color */
+            color: white; 
+            padding: 12px 25px; /* Larger button */
+            border: none;
+            border-radius: 6px; 
+            font-size: 18px; 
+            cursor: pointer; 
+            transition: background-color 0.3s ease; /* Smooth hover effect */
+        }
+        button:hover { 
+            background-color: #1a7b93; /* Darker shade on hover */
+        }
+        #result { 
+            margin-top: 30px; /* More space */
+            font-size: 1.5em; /* Larger result text */
+            font-weight: bold; 
+            color: #333; /* Default result color */
+        }
+        #result.positive { color: #28a745; } /* Green */
+        #result.negative { color: #dc3545; } /* Red */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sentiment Analysis 🤖</h1>
+        <p>Enter a movie review to classify its sentiment.</p>
+        <textarea id="reviewText" rows="6" placeholder="e.g., 'This movie was an absolute masterpiece! I highly recommend it.'"></textarea>
+        <br>
+        <button onclick="analyzeSentiment()">Analyze Sentiment</button>
+        
+        <h3>Analysis Result:</h3>
+        <p id="result">...</p>
+    </div>
+
+    <script>
+        async function analyzeSentiment() {
+            const reviewText = document.getElementById('reviewText').value.trim(); // Trim whitespace
+            const resultElement = document.getElementById('result');
+
+            if (!reviewText) {
+                resultElement.innerText = 'Please enter some text to analyze.';
+                resultElement.className = 'negative'; // Use negative style for warnings
+                return;
+            }
+
+            resultElement.innerText = 'Analyzing...';
+            resultElement.className = ''; // Clear previous styling
+
+            try {
+                const response = await fetch('/analyze_sentiment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ 'text': reviewText })
+                });
+
+                if (!response.ok) { // Check for HTTP errors
+                    const errorData = await response.json();
+                    resultElement.innerText = `Error: ${errorData.error || response.statusText}`;
+                    resultElement.className = 'negative';
+                    return;
+                }
+
+                const data = await response.json();
+
+                resultElement.innerText = data.sentiment;
+                
+                if (data.sentiment === 'positive') {
+                    resultElement.className = 'positive';
+                } else {
+                    resultElement.className = 'negative';
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                resultElement.innerText = 'An error occurred while connecting to the server.';
+                resultElement.className = 'negative';
+            }
+        }
+    </script>
+</body>
+</html>
